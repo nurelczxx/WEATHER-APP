@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Погода — Чотуев Нурэл</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">Погода</div>
+      <div class="top-actions">
+        <button id="locationBtn" class="location-btn" type="button" title="Моё местоположение" aria-label="Моё местоположение">📍</button>
+        <form id="searchForm" class="search">
+          <input id="cityInput" type="search" placeholder="Поиск города..." aria-label="Поиск города">
+          <button type="submit" aria-label="Найти">⌕</button>
+        </form>
+      </div>
+    </header>
+
+    <p id="status" class="status">Загрузка погоды…</p>
+
+    <section class="current card">
+      <div>
+        <p id="date" class="muted">Сегодня</p>
+        <h1 id="city">Бишкек</h1>
+        <p id="description" class="description">Облачно</p>
+        <div class="temp"><span id="temperature">--</span><span>°C</span></div>
+      </div>
+      <div id="weatherIcon" class="weather-icon" aria-hidden="true">⛅</div>
+    </section>
+
+    <div class="city-tools">
+      <button id="favoriteBtn" class="favorite-btn" type="button">♡ Добавить в избранное</button>
+      <span id="locationLabel" class="location-label">Погода для выбранного города</span>
+    </div>
+
+    <section class="card clothing-card">
+      <div class="clothing-heading"><span class="clothing-emoji">🧥</span><div><h2>Что надеть сегодня</h2><p>Совет на основе текущей погоды</p></div></div>
+      <p id="clothingAdvice" class="clothing-advice">Подбираем рекомендацию…</p>
+    </section>
+
+    <section class="card favorites-card">
+      <div class="section-title"><h2>Избранные города</h2><span>Быстрый доступ</span></div>
+      <div id="favoritesList" class="favorites-list"><span class="empty-favorites">Пока нет сохранённых городов</span></div>
+    </section>
+
+    <section class="details card">
+      <div><span class="detail-icon">〰</span><strong id="wind">--</strong><small>Ветер, м/с</small></div>
+      <div><span class="detail-icon">◌</span><strong id="humidity">--</strong><small>Влажность</small></div>
+      <div><span class="detail-icon">☂</span><strong id="rain">--</strong><small>Осадки</small></div>
+    </section>
+
+    <section class="forecast">
+      <div class="section-title">
+        <h2>Почасовой прогноз</h2>
+        <span>На сегодня</span>
+      </div>
+      <div id="hours" class="hours"></div>
+    </section>
+
+    <section class="card chart-card">
+      <h2>Температура сегодня</h2>
+      <svg id="chart" viewBox="0 0 600 145" role="img" aria-label="График температуры"></svg>
+    </section>
+    <footer>Погодные данные: Open-Meteo</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
